@@ -49,7 +49,7 @@ def compute_metrics(eval_pred):
 
 def load_config(yaml_file_path):
     if not os.path.isfile(yaml_file_path):
-        raise Exception("Config yaml file not found at path" + yaml_file_path)
+        raise Exception("Config yaml file not found at path: " + yaml_file_path)
 
     with open(yaml_file_path) as f:
         logger.info(f"Loading yaml config from path: {yaml_file_path}")
@@ -99,7 +99,7 @@ def load_model(config, num_labels):
             "Error: must define either 'model' or 'input_model_and_tokenizer' in config."
         )
     if config["input_model_and_tokenizer"]["model_and_tokenizer_dir"] is None:
-        raise Exception("Predict Mode: Unable to load model as model_dir is None")
+        raise Exception("Predict Mode: Unable to load model as model_and_tokenizer_dir is None")
 
     return AutoModelForSequenceClassification.from_pretrained(
         config["input_model_and_tokenizer"]["model_and_tokenizer_dir"], num_labels=num_labels
